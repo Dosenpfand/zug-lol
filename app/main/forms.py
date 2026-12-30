@@ -25,7 +25,11 @@ class ProfileForm(FlaskForm):
         },
     )
     klimaticket_start_date = DateField(
-        label=_("Klimaticket start date"), validators=[validators.Optional()]
+        label=_("Klimaticket start date"),
+        validators=[validators.Optional()],
+        description=_(
+            "Statistics and the current journal tab reset annually on this date."
+        ),
     )
     submit = SubmitField(label=_("Save"))
 

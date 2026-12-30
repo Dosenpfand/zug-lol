@@ -55,6 +55,11 @@
             <h5 class="card-title">{{ _('Travel Statistics') }}</h5>
         </div>
         <ul class="list-group list-group-flush">
+            {% if current_period_start_formatted and current_period_end_formatted %}
+                <li class="list-group-item">{{ _('Validity period') }}:
+                    <mark class="font-weight-bold">{{ current_period_start_formatted }} – {{ current_period_end_formatted }}</mark>
+                </li>
+            {% endif %}
             <li class="list-group-item">{{ _('Journeys') }}:
                 <mark class="font-weight-bold">{{ journey_count }}</mark>
             </li>
@@ -157,9 +162,48 @@
                         </div>
                     </div>
                     <div class="tab-pane fade" id="archive-tab-content" role="tabpanel" aria-labelledby="archive-tab">
-                        <div class="table-responsive">
-                            {{ render_table(archive_table, titles=titles, actions_title=actions_title, show_actions=True, model=journey_model, delete_url=('journal.delete_journey', [('journey_id', ':id')])) }}
-                        </div>
+                        {% if archived_periods %}
+                            <h6 class="mt-3">{{ _('Statistics by Validity Period') }}</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-striped">
+                                    <thead>
+                                    <tr>
+                                        <th>{{ _('Validity period') }}</th>
+                                        <th>{{ _('Journeys') }}</th>
+                                        <th>{{ _('Sum ticket prices') }}</th>
+                                        <th>{{ _('Klimaticket gains') }}</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for period in archived_periods %}
+                                        <tr>
+                                            <td>{{ period.start_date_formatted }} – {{ period.end_date_formatted }}</td>
+                                            <td>{{ period.journey_count }}</td>
+                                            <td>{{ period.price_sum|format_number }} €</td>
+                                            <td>
+                                                {{ period.klimaticket_gains|format_number }} €
+                                                {% if period.klimaticket_gains > 0 %}
+                                                    <span class="badge rounded-pill bg-success">{{ _('POSITIVE') }}</span>
+                                                {% else %}
+                                                    <span class="badge rounded-pill bg-warning text-dark">{{ _('NEGATIVE') }}</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            {% for period in archived_periods %}
+                                <h6 class="mt-3">{{ period.start_date_formatted }} – {{ period.end_date_formatted }}</h6>
+                                <div class="table-responsive">
+                                    {{ render_table(period.journeys, titles=titles, actions_title=actions_title, show_actions=True, model=journey_model, delete_url=('journal.delete_journey', [('journey_id', ':id')])) }}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="table-responsive">
+                                {{ render_table(archive_table, titles=titles, actions_title=actions_title, show_actions=True, model=journey_model, delete_url=('journal.delete_journey', [('journey_id', ':id')])) }}
+                            </div>
+                        {% endif %}
                     </div>
                 </div>
             {% else %}
