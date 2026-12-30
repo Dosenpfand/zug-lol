@@ -2,7 +2,7 @@ import csv
 import io
 from datetime import datetime
 from io import StringIO
-from typing import TYPE_CHECKING, Iterator, Union
+from typing import TYPE_CHECKING, Iterator, Optional, Union
 
 from flask import (
     flash,
@@ -14,13 +14,14 @@ from flask import (
     current_app,
     session,
 )
-from flask_babel import gettext as _
+from flask_babel import format_date, gettext as _
 from flask_login import current_user
 from flask_security import auth_required
 
 from app.db import db
 from app.journal import bp
 from app.journal.forms import JourneyForm, DeleteJournalForm, ImportJournalForm
+from app.journal.periods import partition_journeys_by_period
 from app.models import Journey
 from app.ticket_price.forms import PriceForm
 from app.util import post_redirect
@@ -111,18 +112,24 @@ def journeys() -> Union[str, "BaseResponse"]:
         .all()
     )
 
-    if current_user.klimaticket_start_date:
-        current_journeys = list(
-            filter(
-                lambda j: j.date >= current_user.klimaticket_start_date, journeys_list
-            )
-        )
-        archived_journeys = list(
-            filter(lambda j: j not in current_journeys, journeys_list)
-        )
-    else:
-        current_journeys = journeys_list
-        archived_journeys = []
+    klimaticket_price = current_user.klimaticket_price or 0.0
+    (
+        current_journeys,
+        archived_journeys,
+        archived_periods,
+        current_period_start,
+        current_period_end,
+    ) = partition_journeys_by_period(
+        journeys_list,
+        current_user.klimaticket_start_date,
+        klimaticket_price,
+    )
+    current_period_start_formatted: Optional[str] = (
+        format_date(current_period_start) if current_period_start else None
+    )
+    current_period_end_formatted: Optional[str] = (
+        format_date(current_period_end) if current_period_end else None
+    )
 
     titles = [
         ("origin", _("Origin")),
@@ -134,7 +141,7 @@ def journeys() -> Union[str, "BaseResponse"]:
     actions_title = _("Actions")
     journey_count = len(current_journeys)
     price_sum = round(sum(journey.price for journey in current_journeys), 2)
-    klimaticket_gains = round(price_sum - current_user.klimaticket_price, 2)
+    klimaticket_gains = round(price_sum - klimaticket_price, 2)
 
     add_journey_form.origin.data = session.pop("last_origin", None)
     add_journey_form.destination.data = session.pop("last_destination", None)
@@ -153,12 +160,15 @@ def journeys() -> Union[str, "BaseResponse"]:
         import_journeys_form=import_journeys_form,
         table=current_journeys,
         archive_table=archived_journeys,
+        archived_periods=archived_periods,
         titles=titles,
         actions_title=actions_title,
         journey_model=Journey,
         journey_count=journey_count,
         price_sum=price_sum,
         klimaticket_gains=klimaticket_gains,
+        current_period_start_formatted=current_period_start_formatted,
+        current_period_end_formatted=current_period_end_formatted,
     )
 
 

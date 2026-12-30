@@ -1,33 +1,34 @@
 # Translations template for PROJECT.
-# Copyright (C) 2023 ORGANIZATION
+# Copyright (C) 2026 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2023.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2023-08-06 17:28+0200\n"
+"POT-Creation-Date: 2026-12-30 06:11-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.12.1\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: config.py:20
+#: config.py:21
 msgid ""
 "Search for train ticket prices in Austria and create a travel journal, to"
 " find out if your Klimaticket pays off."
 msgstr ""
 
-#: app/__init__.py:139
+#: app/__init__.py:141
 msgid "Language changed"
 msgstr ""
 
-#: app/util.py:49
+#: app/util.py:50
+#, python-brace-format
 msgid ""
 "<p>Price for a ticket from {origin} to {destination}:</p><p><mark "
 "class=\"display-4\">{price} €</mark></p>"
@@ -65,19 +66,15 @@ msgstr ""
 msgid "Processing travel action"
 msgstr ""
 
-#: app/util.py:110
+#: app/util.py:113
 msgid "Failed to process travel action"
 msgstr ""
 
-#: app/util.py:115
+#: app/util.py:118
 msgid "Processing connections"
 msgstr ""
 
-#: app/util.py:126
-msgid "Failed to process connections"
-msgstr ""
-
-#: app/util.py:131
+#: app/util.py:122
 msgid "Retrieving price"
 msgstr ""
 
@@ -93,7 +90,7 @@ msgstr ""
 msgid "Internal Server Error"
 msgstr ""
 
-#: app/error/views.py:15 app/templates/503.html:5
+#: app/error/views.py:16 app/templates/503.html:5
 msgid "Maintenance"
 msgstr ""
 
@@ -101,7 +98,7 @@ msgstr ""
 msgid "Prove that you are human"
 msgstr ""
 
-#: app/journal/forms.py:12 app/journal/views.py:128 app/ticket_price/forms.py:9
+#: app/journal/forms.py:12 app/journal/views.py:149 app/ticket_price/forms.py:9
 msgid "Origin"
 msgstr ""
 
@@ -109,7 +106,7 @@ msgstr ""
 msgid "e.g. Wien"
 msgstr ""
 
-#: app/journal/forms.py:21 app/journal/views.py:129
+#: app/journal/forms.py:21 app/journal/views.py:150
 #: app/ticket_price/forms.py:18
 msgid "Destination"
 msgstr ""
@@ -118,7 +115,7 @@ msgstr ""
 msgid "e.g. Innsbruck"
 msgstr ""
 
-#: app/journal/forms.py:30 app/journal/views.py:130
+#: app/journal/forms.py:30 app/journal/views.py:151
 msgid "Price in €"
 msgstr ""
 
@@ -126,7 +123,7 @@ msgstr ""
 msgid "e.g. 10.5"
 msgstr ""
 
-#: app/journal/forms.py:33 app/journal/forms.py:35 app/journal/views.py:131
+#: app/journal/forms.py:33 app/journal/forms.py:35 app/journal/views.py:152
 msgid "Date"
 msgstr ""
 
@@ -142,49 +139,50 @@ msgstr ""
 msgid "CSV File"
 msgstr ""
 
-#: app/journal/forms.py:46 app/templates/journeys.html:85
-#: app/templates/journeys.html:91
+#: app/journal/forms.py:46 app/templates/journeys.html:90
+#: app/templates/journeys.html:96
 msgid "Import"
 msgstr ""
 
-#: app/journal/views.py:58
+#: app/journal/views.py:63
 msgid "Journal entry added."
 msgstr ""
 
-#: app/journal/views.py:65
+#: app/journal/views.py:70
 msgid "All journal entries deleted."
 msgstr ""
 
-#: app/journal/views.py:87
+#: app/journal/views.py:92
 msgid "Could not decode the file. Are you sure you uploaded a CSV file?"
 msgstr ""
 
-#: app/journal/views.py:94
+#: app/journal/views.py:99
+#, python-brace-format
 msgid "Could not find the expected column {} in the uploaded CSV file."
 msgstr ""
 
-#: app/journal/views.py:102
+#: app/journal/views.py:107
 msgid "Could not process the uploaded CSV file."
 msgstr ""
 
-#: app/journal/views.py:105
+#: app/journal/views.py:110
 msgid "All journal entries imported."
 msgstr ""
 
-#: app/journal/views.py:134
+#: app/journal/views.py:155
 msgid "Actions"
 msgstr ""
 
-#: app/journal/views.py:150 app/templates/base.html:56
-#: app/templates/journeys.html:80
+#: app/journal/views.py:171 app/templates/base.html:56
+#: app/templates/journeys.html:85
 msgid "Travel Journal"
 msgstr ""
 
-#: app/journal/views.py:173
+#: app/journal/views.py:197
 msgid "Journal entry deleted."
 msgstr ""
 
-#: app/journal/views.py:176
+#: app/journal/views.py:200
 msgid "Failed to delete journal entry."
 msgstr ""
 
@@ -204,19 +202,23 @@ msgstr ""
 msgid "Klimaticket start date"
 msgstr ""
 
-#: app/main/forms.py:30
+#: app/main/forms.py:31
+msgid "Statistics and the current journal tab reset annually on this date."
+msgstr ""
+
+#: app/main/forms.py:34
 msgid "Save"
 msgstr ""
 
-#: app/main/forms.py:35
+#: app/main/forms.py:39
 msgid "Do you really want to delete your account?"
 msgstr ""
 
-#: app/main/forms.py:36
+#: app/main/forms.py:40
 msgid "Needs to be selected"
 msgstr ""
 
-#: app/main/forms.py:38
+#: app/main/forms.py:42
 msgid "Delete account"
 msgstr ""
 
@@ -380,6 +382,7 @@ msgid ""
 msgstr ""
 
 #: app/templates/journeys.html:16
+#, python-brace-format
 msgid ""
 "In your <a href=\"{}\">profile</a> you can set the price that you paid "
 "for the Klimaticket and whether prices should be based on Vorteilscard "
@@ -398,56 +401,64 @@ msgstr ""
 msgid "Travel Statistics"
 msgstr ""
 
-#: app/templates/journeys.html:58
+#: app/templates/journeys.html:59 app/templates/journeys.html:171
+msgid "Validity period"
+msgstr ""
+
+#: app/templates/journeys.html:63 app/templates/journeys.html:172
 msgid "Journeys"
 msgstr ""
 
-#: app/templates/journeys.html:61
+#: app/templates/journeys.html:66 app/templates/journeys.html:173
 msgid "Sum ticket prices"
 msgstr ""
 
-#: app/templates/journeys.html:66
+#: app/templates/journeys.html:71 app/templates/journeys.html:174
 msgid "Klimaticket gains"
 msgstr ""
 
-#: app/templates/journeys.html:70
+#: app/templates/journeys.html:75 app/templates/journeys.html:186
 msgid "POSITIVE"
 msgstr ""
 
-#: app/templates/journeys.html:72
+#: app/templates/journeys.html:77 app/templates/journeys.html:188
 msgid "NEGATIVE"
 msgstr ""
 
-#: app/templates/journeys.html:83
+#: app/templates/journeys.html:88
 msgid "Export"
 msgstr ""
 
-#: app/templates/journeys.html:99
+#: app/templates/journeys.html:104
 msgid "Using the form below, you can import a previously exported journal."
 msgstr ""
 
-#: app/templates/journeys.html:104 app/templates/journeys.html:131
+#: app/templates/journeys.html:109 app/templates/journeys.html:136
 msgid "Close"
 msgstr ""
 
-#: app/templates/journeys.html:114
+#: app/templates/journeys.html:119
 msgid "Delete all"
 msgstr ""
 
-#: app/templates/journeys.html:120 app/templates/profile.html:25
+#: app/templates/journeys.html:125 app/templates/profile.html:25
 msgid "Danger Zone"
 msgstr ""
 
-#: app/templates/journeys.html:126
+#: app/templates/journeys.html:131
 msgid "Are you sure you want to delete <strong>ALL</strong> your journal entries?"
 msgstr ""
 
-#: app/templates/journeys.html:145
+#: app/templates/journeys.html:150
 msgid "Current"
 msgstr ""
 
-#: app/templates/journeys.html:149
+#: app/templates/journeys.html:154
 msgid "Archive"
+msgstr ""
+
+#: app/templates/journeys.html:166
+msgid "Statistics by Validity Period"
 msgstr ""
 
 #: app/templates/price_form.html:7
